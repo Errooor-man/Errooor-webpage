@@ -1,51 +1,533 @@
-<title>我在互联网的小岛</title>
-
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>我在互联网的小岛 · 一只小猪的主页</title>
+<meta name="description" content="一只游走于互联网上神秘小猪的私人小岛：计算机技术「cs 之旅」与「生活爱好」两座子岛。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fdf7ee'/%3E%3Crect x='5' y='8' width='22' height='19' fill='%23f7a8c4'/%3E%3Cpath d='M5 8 8 3l4 4zM27 8 24 3l-4 4z' fill='%23ef8fb2'/%3E%3Crect x='10' y='14' width='4' height='4' fill='%232a211c'/%3E%3Crect x='18' y='14' width='4' height='4' fill='%232a211c'/%3E%3Crect x='12' y='21' width='8' height='2' fill='%23c2547e'/%3E%3C/svg%3E">
 <style>
+/* ===================== 设计变量 ===================== */
+:root{
+  --paper:#fdf7ee;
+  --card:#fffdf9;
+  --ink:#2a211c;
+  --ink-2:#6d5f55;
+  --line:#e7dac9;
+  --orange:#ff8a3d;
+  --orange-d:#e8632a;
+  --pink:#f7a8c4;
+  --pink-l:#ffe6ef;
+  --shadow:8px 8px 0 rgba(42,33,28,.10);
+}
+
+/* ===================== 基础样式 ===================== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-height:800px;
+  margin:0;
+  color:var(--ink);
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  line-height:1.8;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(1100px 520px at 88% -8%, #ffe4ee 0, rgba(255,228,238,0) 62%),
+    radial-gradient(900px 480px at -6% 2%, #ffe8d3 0, rgba(255,232,211,0) 58%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+/* 淡淡的像素网格底纹 */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(90deg, rgba(42,33,28,.032) 1px, transparent 1px),
+    linear-gradient(rgba(42,33,28,.032) 1px, transparent 1px);
+  background-size:26px 26px;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange-d);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ===================== 顶栏 ===================== */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:14px clamp(16px,4vw,34px);
+  background:rgba(253,247,238,.88);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-bottom:3px solid var(--ink);
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-decoration:none;
+  color:var(--ink);
+}
+.brand-mark{
+  width:16px;
+  height:16px;
+  background:var(--pink);
+  border:3px solid var(--ink);
+}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{
+  padding:6px 12px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink-2);
+  text-decoration:none;
+  border:2px solid transparent;
+  transition:color .18s,background .18s,border-color .18s;
+}
+.nav a:hover{color:var(--ink);background:#fff;border-color:var(--ink)}
+.nav a.is-active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ===================== 版心 ===================== */
+.wrap{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:1120px;
+  margin:0 auto;
+  padding:0 clamp(16px,4vw,34px);
+}
+
+/* ===================== 首屏 ===================== */
+.hero{
+  padding:clamp(46px,7vw,88px) 0 clamp(24px,4vw,40px);
+  text-align:center;
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 18px;
+  font-family:"Courier New",Consolas,monospace;
+  font-size:12px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--orange-d);
+}
+.kicker::before,.kicker::after{content:"";width:26px;height:3px;background:var(--orange-d)}
+.hero h1{
+  margin:0;
+  font-size:clamp(34px,6.4vw,66px);
+  line-height:1.16;
+  letter-spacing:.02em;
+  text-shadow:4px 4px 0 var(--pink-l), 8px 8px 0 rgba(42,33,28,.07);
+}
+.lede{
+  max-width:660px;
+  margin:20px auto 0;
+  font-size:clamp(15px,1.7vw,18px);
+  color:var(--ink-2);
+  text-wrap:balance;
+}
+.hero-tags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pill{
+  padding:5px 12px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.06em;
+  background:#fff;
+  border:2px solid var(--ink);
+}
+.pill--orange{background:var(--orange);border-color:var(--orange-d);color:#fff}
+.pill--pink{background:var(--pink-l);border-color:var(--pink)}
+.hero-hint{
+  display:inline-block;
+  margin-top:26px;
+  padding-bottom:4px;
+  font-family:"Courier New",Consolas,monospace;
+  font-size:13px;
+  color:var(--ink-2);
+  border-bottom:2px dashed var(--line);
+}
+
+/* ===================== 四只小猪 ===================== */
+.islands{padding:0 0 clamp(28px,4vw,44px)}
+.island-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(14px,2vw,22px);
+}
+.card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:var(--card);
+  border:3px solid var(--ink);
+  box-shadow:var(--shadow);
+  color:inherit;
+  text-decoration:none;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.card:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 rgba(42,33,28,.13)}
+.card:active{transform:translate(2px,2px);box-shadow:3px 3px 0 rgba(42,33,28,.13)}
+.card:focus-visible{outline:3px solid var(--orange-d);outline-offset:4px}
+.card--feature{border-color:var(--orange-d);box-shadow:8px 8px 0 rgba(232,99,42,.20)}
+.card--feature:hover{box-shadow:13px 13px 0 rgba(232,99,42,.24)}
+.flag{
+  position:absolute;
+  top:0;
+  left:0;
+  z-index:2;
+  padding:5px 10px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.05em;
+  color:#fff;
+  background:var(--orange-d);
+}
+.thumb{
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:var(--pink-l);
+  border-bottom:3px solid var(--ink);
+}
+.card--feature .thumb{border-bottom-color:var(--orange-d)}
+.thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  image-rendering:pixelated;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.card:hover .thumb img{transform:scale(1.045)}
+.card-body{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  gap:8px;
+  padding:14px 16px 16px;
+}
+.card-body h3{margin:0;font-size:16px;letter-spacing:.02em}
+.card-body p{margin:0;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.go{
+  margin-top:auto;
+  padding-top:6px;
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.03em;
+  color:var(--orange-d);
+}
+.go::after{content:" →";display:inline-block;transition:transform .18s ease}
+.card:hover .go::after{transform:translateX(4px)}
+
+/* ===================== 区块标题 ===================== */
+.sec-title{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:0 0 22px;
+  font-size:clamp(20px,2.6vw,28px);
+  letter-spacing:.02em;
+}
+.sec-title .num{
+  padding:3px 8px;
+  font-family:"Courier New",Consolas,monospace;
+  font-size:13px;
+  letter-spacing:.12em;
+  color:#fff;
+  background:var(--ink);
+}
+.sec-title::after{
+  content:"";
+  flex:1;
+  height:3px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 16px);
+  opacity:.16;
+}
+
+/* ===================== 关于我 ===================== */
+.letter{padding:clamp(34px,5vw,58px) 0 0}
+.letter-body{
+  padding:clamp(22px,3.4vw,40px) clamp(20px,3.4vw,44px);
+  background:var(--card);
+  border:3px solid var(--ink);
+  border-left:10px solid var(--pink);
+  box-shadow:var(--shadow);
+}
+.letter-body p{margin:0 0 16px;font-size:clamp(14.5px,1.6vw,16.5px)}
+.letter-body p:last-child{margin-bottom:0}
+.letter-body .lead{font-size:clamp(17px,2.1vw,21px);font-weight:800}
+.sign{
+  text-align:right;
+  font-family:"Courier New",Consolas,monospace;
+  font-size:13px;
+  font-style:italic;
+  color:var(--ink-2);
+}
+
+/* ===================== 联系方式 ===================== */
+.contact{padding:clamp(34px,5vw,58px) 0 0}
+.contact-card{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:clamp(18px,3vw,36px);
+  align-items:center;
+  padding:clamp(20px,3vw,34px);
+  background:var(--card);
+  border:3px solid var(--ink);
+  box-shadow:var(--shadow);
+}
+.avatar{
+  display:grid;
+  place-items:center;
+  width:clamp(88px,12vw,120px);
+  aspect-ratio:1/1;
+  font-size:clamp(40px,6vw,56px);
+  background:var(--pink-l);
+  border:3px solid var(--ink);
+  box-shadow:5px 5px 0 var(--orange);
+}
+.contact-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.contact-list li{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:14.5px}
+.contact-list .k{
+  min-width:96px;
+  font-family:"Courier New",Consolas,monospace;
+  font-size:11.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-2);
+}
+.contact-list b{font-weight:700;letter-spacing:.02em}
+.note{margin:16px 0 0;font-size:12.5px;color:var(--ink-2)}
+
+/* ===================== 按钮 ===================== */
+.play{padding:clamp(34px,5vw,58px) 0 0}
+.play-card{
+  padding:clamp(24px,4vw,40px);
+  text-align:center;
+  background:rgba(255,255,255,.62);
+  border:3px dashed var(--ink);
+}
+.play-card p{margin:0 0 20px;font-size:14.5px;color:var(--ink-2)}
+.pixel-btn{
+  padding:14px 26px;
+  font:inherit;
+  font-weight:800;
+  letter-spacing:.02em;
+  color:#fff;
+  background:var(--orange);
+  border:3px solid var(--ink);
+  box-shadow:6px 6px 0 var(--ink);
+  cursor:pointer;
+  transition:transform .1s, box-shadow .1s, background .2s;
+}
+.pixel-btn:hover{background:var(--orange-d)}
+.pixel-btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}
+
+/* ===================== 像素分隔条 ===================== */
+.pixel-strip{
+  height:12px;
+  margin-top:clamp(40px,6vw,64px);
+  background:repeating-linear-gradient(90deg,var(--orange-d) 0 12px,#fff 12px 24px);
+}
+
+/* ===================== 页脚 ===================== */
+.footer{z-index:1;position:relative;background:var(--ink);color:#f6ece1}
+.footer .wrap{padding-top:clamp(28px,4vw,40px);padding-bottom:clamp(28px,4vw,40px)}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.footer-brand{font-size:15px;font-weight:800;letter-spacing:.08em}
+.footer-brand span{margin-left:8px;font-weight:400;letter-spacing:.02em;color:#c9b8a8}
+.footer-nav{display:flex;gap:18px;flex-wrap:wrap}
+.footer-nav a{
+  padding-bottom:2px;
+  font-size:13.5px;
+  color:#f6ece1;
+  text-decoration:none;
+  border-bottom:2px solid transparent;
+}
+.footer-nav a:hover{color:#fff;border-bottom-color:var(--orange)}
+.copy{
+  width:100%;
+  margin:0;
+  font-family:"Courier New",Consolas,monospace;
+  font-size:12px;
+  letter-spacing:.06em;
+  color:#a9998a;
+}
+
+/* ===================== 入场动画 ===================== */
+@media (prefers-reduced-motion:no-preference){
+  .hero > *, .island-grid > *{
+    animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards;
+  }
+  .island-grid > *:nth-child(1){animation-delay:.05s}
+  .island-grid > *:nth-child(2){animation-delay:.12s}
+  .island-grid > *:nth-child(3){animation-delay:.19s}
+  .island-grid > *:nth-child(4){animation-delay:.26s}
+  @keyframes rise{
+    from{opacity:0;transform:translateY(16px)}
+    to{opacity:1}
+  }
+}
+
+/* ===================== 响应式 ===================== */
+@media (max-width:960px){
+  .island-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .topbar{flex-direction:column;align-items:flex-start;gap:10px}
+  .island-grid{grid-template-columns:1fr}
+  .contact-card{grid-template-columns:1fr;justify-items:start;gap:20px}
+  .letter-body{border-left-width:6px}
 }
 </style>
-
 </head>
-
 <body>
-<div style="background-color: #f1f1f1;text-align: center;padding: 15px">
-<h1 style="background:orange;">我在互联网的小岛</h1>
-</div>
 
-<div style="text-align:center;">
- 	<img src="picture/pig.png" alt="pig lost" width="150";
-style="margin:30;"<botton onclick="alert('打代码的小猪')"></botton>
-	<img src="picture/pig2.png" alt="pig lost" width="150";
-style="margin:30;"<botton onclick="alert('贪吃的小猪')"></botton>
-	<img src="picture/pig3.png" alt="pig lost" width="150";
-style="margin:30;"<botton onclick="alert('爬山观景的小猪')"></botton>
-	<img src="picture/pig4.png" alt="pig lost" width="150";
-style="margin:30;"<botton onclick="alert('玩桌游的小猪')"></botton>
-</div>
-	
-<div style="text-align:center;">
-	<h1 style="margin-left:25px;">大家好呀,我是一个游走于互联网上神秘的小猪</h1>
-	<p style="font-size:18px;">生平喜欢爬山感受大自然的美丽，喜欢吃好吃的，喜欢玩桌游，也喜欢看看小诗陶冶陶冶情操</p>
-	<p style="font-size:18px;">也喜欢偏技术性有意思的新东西，喜欢一切一切美好的事物</p>
-	<p style="font-size:18px;">如果有幸在互联网这片大海中找到了我，并且与我有同样的兴趣</p>
-	<p style="font-size:18px;">那么我会很高兴与你成为朋友的</p>
-</div>
+<!-- ========== 顶栏 ========== -->
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>我的小岛</a>
+  <nav class="nav" aria-label="站点导航">
+    <a class="is-active" href="index.html" aria-current="page">首页</a>
+    <a href="../02-cs之旅/index.html">cs 之旅</a>
+    <a href="../03-生活爱好/index.html">生活爱好</a>
+  </nav>
+</header>
 
-<div style="text-align:center;">
-<img src="" alt="小猪的联系方式" width="125";
-style="margin:20;">
-</div>
+<main class="wrap">
 
-<div style="background-color:#f1f1f1;text-align:center;padding:10px;font-size:13px;
-position:absolute;bottom:-1000;width:100%;height:100px;">
-	<p>我的网站</p>
-</div>
+  <!-- ========== 首屏 ========== -->
+  <section class="hero">
+    <p class="kicker">Piggy Island · 小岛档案</p>
+    <h1>我在互联网的小岛</h1>
+    <p class="lede">一只游走于互联网上神秘的小猪，在这里存放代码、山风、好吃的，和一点点小诗。</p>
+    <div class="hero-tags">
+      <span class="pill pill--orange">我的cs之旅</span>
+      <span class="pill pill--pink">生活爱好</span>
+      <span class="pill">未完待续</span>
+    </div>
+    <p class="hero-hint">↓ 点下边的图片，就能去各个我之间串门啦</p>
+  </section>
+
+  <!-- ========== 四只小猪：最左边一只是通往 cs 之旅的超链接 ========== -->
+  <section class="islands" aria-labelledby="islands-title">
+    <h2 class="sr-only" id="islands-title">四只小猪 · 小岛入口</h2>
+    <div class="island-grid">
+
+      <!-- 【超链接】最左边的图片 → 02-cs之旅 -->
+      <a class="card card--feature" href="../02-cs之旅/index.html" title="打代码的小猪 · 进入 cs 之旅">
+        <div class="thumb">
+          <img src="picture/pig.png" alt="一只穿着格子衫、正对着笔记本电脑敲代码的小猪">
+        </div>
+        <div class="card-body">
+          <h3>打代码的小猪</h3>
+          <p>键盘声是我最熟悉的白噪音。从 Hello World 到深夜的 bug，都写在 cs 之旅里。</p>
+          <span class="go">进入 cs 之旅</span>
+        </div>
+      </a>
+
+      <a class="card" href="../03-生活爱好/index.html#food" title="贪吃的小猪 · 生活爱好">
+        <div class="thumb">
+          <img src="picture/pig2.png" alt="一只在快餐店里双手捧着汉堡大口吃的小猪">
+        </div>
+        <div class="card-body">
+          <h3>贪吃的小猪</h3>
+          <p>先吃饱，再想人生。热气腾腾的东西，总能把坏心情哄好。</p>
+          <span class="go">去看看好吃的</span>
+        </div>
+      </a>
+
+      <a class="card" href="../03-生活爱好/index.html#hike" title="爬山观景的小猪 · 生活爱好">
+        <div class="thumb">
+          <img src="picture/pig3.png" alt="一只站在山顶举着相机拍日落的小猪">
+        </div>
+        <div class="card-body">
+          <h3>爬山观景的小猪</h3>
+          <p>把日落装进口袋，把台阶留在身后。山顶的风是免费的空调。</p>
+          <span class="go">去山野里转转</span>
+        </div>
+      </a>
+
+      <a class="card" href="../03-生活爱好/index.html#board" title="玩桌游的小猪 · 生活爱好">
+        <div class="thumb">
+          <img src="picture/pig4.png" alt="一只趴在桌上玩卡牌与骰子的小猪">
+        </div>
+        <div class="card-body">
+          <h3>玩桌游的小猪</h3>
+          <p>骰子一响，朋友就到齐了。输赢都算，开心最大。</p>
+          <span class="go">去凑一桌</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ========== 关于我 ========== -->
+  <section class="letter" id="about" aria-labelledby="about-title">
+    <h2 class="sec-title" id="about-title"><span class="num">01</span>关于我</h2>
+    <div class="letter-body">
+      <p class="lead">大家好呀,我是一个游走于互联网上神秘的小猪。</p>
+      <p>生平喜欢爬山感受大自然的美丽，喜欢吃好吃的，喜欢玩桌游，也喜欢看看小诗陶冶陶冶情操。</p>
+      <p>也喜欢偏技术性有意思的新东西，喜欢一切一切美好的事物。</p>
+      <p>如果有幸在互联网这片大海中找到了我，并且与我有同样的兴趣，</p>
+      <p>那么我会很高兴与你成为朋友的。</p>
+      <p class="sign">—— 一只小猪</p>
+    </div>
+  </section>
+
+  <!-- ========== 联系方式 ========== -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <h2 class="sec-title" id="contact-title"><span class="num">02</span>小猪的联系方式</h2>
+    <div class="contact-card">
+      <div class="avatar" aria-hidden="true">🐷</div>
+      <div>
+        <ul class="contact-list">
+          <li><span class="k">微信 WeChat</span><b>little_pig_island</b></li>
+          <li><span class="k">邮箱 Mail</span><b>hello@piggyisland.dev</b></li>
+          <li><span class="k">代码 GitHub</span><b>github.com/piggyisland</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 保留最初的那颗按钮 ========== -->
+  <section class="play" aria-labelledby="play-title">
+    <h2 class="sec-title" id="play-title"><span class="num">03</span>要不要按一下</h2>
+    <div class="play-card">
+      <p>这里保留着小岛最初的那颗按钮，按下去会有一句悄悄话。</p>
+      <button class="pixel-btn" type="button" onclick="alert('The sky is the limit')">this is a botton</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="pixel-strip" aria-hidden="true"></div>
+
+<!-- ========== 页脚 ========== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">我的网站<span>· 我在互联网的小岛</span></div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html">总网页</a>
+        <a href="../02-cs之旅/index.html">cs 之旅</a>
+        <a href="../03-生活爱好/index.html">生活爱好</a>
+      </nav>
+      <p class="copy">© 2026 一只小猪 · 用 HTML 与 CSS 手工搭建</p>
+    </div>
+  </div>
+</footer>
 
 </body>
-
-
-
-
+</html>
